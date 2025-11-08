@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="https://www.thymeleaf.org/thymeleaf-extras-springsecurity6">
+<head>
+    <meta charset="UTF-8" />
+    <title>Panel de Acomodador</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}" />
+    <meta name="_csrf" th:content="${_csrf.token}" />
+    <meta name="_csrf_header" th:content="${_csrf.headerName}" />
+</head>
+<body>
+<div th:replace="fragments/header :: header"></div>
+
+<h2>Panel de Acomodador</h2>
+<p>Usuario: <strong><span sec:authentication="name">acomodador</span></strong></p>
+
+<section>
+    <p>Desde aquí puedes ver la lista de vehículos y actualizar su ubicación.</p>
+    <div class="actions">
+        <button id="btnRefreshA">Refrescar lista</button>
+    </div>
+</section>
+
+<h3>Lista de vehículos</h3>
+<table id="acomodadorVehiclesTable">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Placa</th>
+            <th>Entrada</th>
+            <th>Salida</th>
+            <th>Ubicación</th>
+            <th>Tipo</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody></tbody>
+</table>
+
+<script th:src="@{/js/acomodador-vehicles.js}"></script>
+</body>
+</html>

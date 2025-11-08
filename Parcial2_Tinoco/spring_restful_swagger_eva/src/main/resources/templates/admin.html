@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="https://www.thymeleaf.org/thymeleaf-extras-springsecurity6">
+<head>
+    <meta charset="UTF-8" />
+    <title>Panel de Administrador</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}" />
+    <meta name="_csrf" th:content="${_csrf.token}" />
+    <meta name="_csrf_header" th:content="${_csrf.headerName}" />
+
+    <!-- Styles moved to /static/css/styles.css -->
+</head>
+<body>
+    <div th:replace="fragments/header :: header"></div>
+
+    <main class="panel panel--admin">
+        <h2>Panel de Administrador</h2>
+        <p>Usuario: <strong><span sec:authentication="name">admin</span></strong></p>
+
+        <div id="messages"></div>
+
+        <h3>Crear nuevo usuario</h3>
+        <form id="createForm">
+            <label>Username:</label>
+            <input type="text" name="username" required />
+
+            <label>Email:</label>
+            <input type="email" name="email" required />
+
+            <label>Password:</label>
+            <input type="password" name="password" required />
+
+            <label>Roles (ROLE_CLIENTE, ROLE_ACOMODADOR, ROLE_ADMINISTRADOR):</label>
+            <input type="text" name="roles" />
+
+            <div class="actions">
+                <button type="submit">Crear</button>
+                <button type="button" id="btnClear">Limpiar</button>
+            </div>
+        </form>
+
+        <h3>Buscar usuario por ID</h3>
+        <div class="search-container">
+            <input type="number" id="adminSearchId" min="1" placeholder="ID de usuario" />
+            <button id="btnAdminSearch">Buscar</button>
+            <button id="btnShowAll" style="display:none;">Mostrar todo</button>
+        </div>
+
+        <h3>Lista de usuarios</h3>
+        <div class="actions">
+            <button id="btnRefresh">Refrescar</button>
+        </div>
+
+        <table id="usersTable">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Username</th>
+                    <th>Email</th>
+                    <th>Roles</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+
+        <!-- Nueva sección: Gestión de vehículos -->
+        <h3>Gestión de Vehículos</h3>
+        <form id="vehicleForm">
+            <input type="hidden" name="id" />
+
+            <label>Placa (máx 6):</label>
+            <input type="text" name="placa" maxlength="6" required />
+
+            <label>Hora de entrada (número):</label>
+            <input type="number" name="horaEntrada" required />
+
+            <label>Hora de salida (número):</label>
+            <input type="number" name="horaSalida" />
+
+            <label>Ubicación:</label>
+            <input type="text" name="ubicacion" />
+
+            <label>Tipo de vehículo:</label>
+            <select name="tipoId"></select>
+
+            <div class="actions">
+                <button type="submit" id="btnSaveVehicle">Guardar vehículo</button>
+                <button type="button" id="btnClearVehicle">Limpiar</button>
+            </div>
+        </form>
+
+        <h3>Lista de vehículos</h3>
+        <div class="actions">
+            <button id="btnRefreshVehicles">Refrescar lista</button>
+        </div>
+
+        <table id="vehiclesTable">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Placa</th>
+                    <th>Entrada</th>
+                    <th>Salida</th>
+                    <th>Ubicación</th>
+                    <th>Tipo</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+    </main>
+     
+    <script th:src="@{/js/admin.js}"></script>
+    <script th:src="@{/js/admin-vehicles.js}"></script>
+</body>
+</html>

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="https://www.thymeleaf.org/thymeleaf-extras-springsecurity6">
+<head>
+    <meta charset="UTF-8" />
+    <title>Panel de Usuario</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}" />
+    <meta name="_csrf" th:content="${_csrf.token}" />
+    <meta name="_csrf_header" th:content="${_csrf.headerName}" />
+</head>
+<body>
+    <div th:replace="fragments/header :: header"></div>
+
+    <main class="panel panel--user">
+        <header class="panel__header">
+            <h2>Panel de Usuario</h2>
+            <p class="panel__welcome">
+                Bienvenido, <span sec:authentication="name">usuario</span>
+            </p>
+        </header>
+
+        <section class="user-actions">
+            <h3>Búsqueda</h3>
+            <div class="search-box">
+                <label for="searchId">Buscar usuario por ID:</label>
+                <input type="number" id="searchId" min="1" placeholder="ID de usuario" />
+                <div class="search-box__buttons">
+                    <button id="btnSearch">Buscar</button>
+                    <button id="btnRefresh">Refrescar lista</button>
+                </div>
+            </div>
+        </section>
+
+        <div id="messages" class="messages"></div>
+
+        <section class="user-list">
+            <h3>Lista de usuarios</h3>
+            <table id="usersTable" class="table table--users">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Username</th>
+                        <th>Email</th>
+                        <th>Roles</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </section>
+
+        <!-- Nueva sección: Vehículos (solo lectura para CLIENTE) -->
+        <section class="vehicles-list">
+            <h3>Vehículos (vista CLIENTE)</h3>
+            <div class="actions">
+                <button id="btnRefreshUserVehicles">Refrescar vehículos</button>
+            </div>
+            <table id="userVehiclesTable" class="table table--vehicles">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Placa</th>
+                        <th>Hora Entrada</th>
+                        <th>Hora Salida</th>
+                        <th>Ubicación</th>
+                        <th>Tipo</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </section>
+
+    </main>
+
+    <script th:src="@{/js/user.js}"></script>
+    <script th:src="@{/js/user-vehicles.js}"></script>
+</body>
+</html>

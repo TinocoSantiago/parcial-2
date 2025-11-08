@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="https://www.thymeleaf.org/thymeleaf-extras-springsecurity6">
+<head>
+    <meta charset="UTF-8">
+    <title>Acceso denegado</title>
+    <style>
+        :root {
+            --primary: #e63946;
+            --secondary: #1d3557;
+            --background: #f1faee;
+            --text: #333;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--background);
+            color: var(--text);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 6rem;
+            color: var(--primary);
+            margin-bottom: 0.2rem;
+            animation: pulse 1.5s infinite alternate;
+        }
+
+        h2 {
+            color: var(--secondary);
+            margin-bottom: 1rem;
+        }
+
+        p {
+            max-width: 500px;
+            margin: 0.5rem 0 1.5rem 0;
+            line-height: 1.5;
+        }
+
+        button, a {
+            background: var(--secondary);
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            padding: 0.75rem 1.5rem;
+            font-size: 1rem;
+            cursor: pointer;
+            text-decoration: none;
+            transition: background 0.3s ease;
+        }
+
+        button:hover, a:hover {
+            background: var(--primary);
+        }
+
+        form {
+            display: inline;
+        }
+
+        @keyframes pulse {
+            from { opacity: 0.8; transform: scale(1); }
+            to { opacity: 1; transform: scale(1.05); }
+        }
+
+        .card {
+            background: #fff;
+            padding: 2rem 3rem;
+            border-radius: 16px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+
+        .actions {
+            margin-top: 1.5rem;
+        }
+
+        .actions p {
+            margin-bottom: 0.75rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>403</h1>
+        <h2>Acceso denegado</h2>
+        <p>Tu usuario no tiene los permisos necesarios para acceder a este recurso.</p>
+
+        <div class="actions">
+            <!-- ADMIN -->
+            <div sec:authorize="hasRole('ADMIN')">
+                <p>Has intentado acceder a una zona exclusiva para administradores.</p>
+                <form th:action="@{/admin}" method="get">
+                    <button type="submit">Volver al panel de administrador</button>
+                </form>
+            </div>
+
+            <!-- USER -->
+            <div sec:authorize="hasRole('USER')">
+                <p>Has intentado acceder a una zona de usuarios con permisos diferentes.</p>
+                <form th:action="@{/user}" method="get">
+                    <button type="submit">Volver al panel de usuario</button>
+                </form>
+            </div>
+
+            <!-- INVITADO O DESCONOCIDO -->
+            <div sec:authorize="isAnonymous() or !(hasRole('ADMIN') or hasRole('USER'))">
+                <p>Vuelve al inicio o inicia sesión con otro usuario.</p>
+                <a th:href="@{/home}">Ir al inicio</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
